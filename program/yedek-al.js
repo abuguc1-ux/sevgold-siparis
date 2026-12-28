@@ -1,0 +1,13 @@
+'use strict';
+// Sunucudaki veritabanını ve yeni fotoğrafları bu bilgisayara indirir.
+const fs=require('node:fs'),path=require('node:path'),{Readable}=require('node:stream'),{pipeline}=require('node:stream/promises'),{DatabaseSync}=require('node:sqlite'),o=require('./ortak.js');
+const V=path.join(o.YEDEK,'veri'),G=path.join(o.YEDEK,'gunluk'),kayit=path.join(o.YEDEK,'durum.txt');
+async function indir(a,yol,hedef){const r=await fetch(a.adres+'/api/yedek/'+yol,{headers:{'x-yedek':a.anahtar},signal:AbortSignal.timeout(6e5)});if(!r.ok)throw Object.assign(new Error((await r.json().catch(()=>({}))).hata||'Sunucu yanıtı: '+r.status),{kod:r.status});
+ const t=hedef+'.indiriliyor';await pipeline(Readable.fromWeb(r.body),fs.createWriteStream(t));const n=+r.headers.get('content-length');if(n&&!r.headers.get('content-encoding')&&fs.statSync(t).size!==n){fs.rmSync(t);throw new Error('Dosya eksik indi: '+yol)}return t}
+async function al(){const a=JSON.parse(fs.readFileSync(path.join(o.YEDEK,'ayar.json'),'utf8'));fs.mkdirSync(V,{recursive:true});fs.mkdirSync(G,{recursive:true});
+ const son=path.join(V,'siparis.db'),t=await indir(a,'db',son),d=new DatabaseSync(t,{readOnly:true});let s,f;try{if(d.prepare('PRAGMA quick_check').get().quick_check!=='ok')throw new Error('İnen veritabanı bozuk.');s=d.prepare('SELECT COUNT(*) n FROM siparis').get().n;f=o.fotolar(d)}finally{d.close()}
+ let yeni=0,yok=0;for(const x of f){const h=path.join(V,'foto',x);if(fs.existsSync(h))continue;fs.mkdirSync(path.dirname(h),{recursive:true});try{fs.renameSync(await indir(a,'foto/'+x,h),h);yeni++}catch(e){if(e.kod!==404)throw e;yok++}}
+ fs.renameSync(t,son);const b=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());fs.copyFileSync(son,path.join(G,`siparis-${b}.db`));fs.readdirSync(G).filter(x=>/^siparis-.*\.db$/.test(x)).sort().slice(0,-30).forEach(x=>fs.unlinkSync(path.join(G,x)));
+ const r=await fetch(a.adres+'/api/yedek/bitti',{method:'POST',headers:{'x-yedek':a.anahtar,'x-siparis':'1','Content-Type':'application/json'},body:JSON.stringify({surum:10})});if(!r.ok)throw new Error('Yedek alındı ama sunucuya bildirilemedi.');return{siparis:s,foto:f.length-yok,yeni,yok}}
+module.exports={al};
+if(require.main===module)al().then(r=>`Yedek alındı: ${r.siparis} sipariş, ${r.foto} fotoğraf`+(r.yok?`, ${r.yok} fotoğraf sunucuda bulunamadı`:''),e=>{process.exitCode=1;return'YEDEK ALINAMADI: '+(e.cause?.code||e.message)}).then(m=>{m=new Date().toLocaleString('tr-TR')+' '+m;console.log(m);let e='';try{e=fs.readFileSync(kayit,'utf8')}catch{}fs.writeFileSync(kayit,m+'\n'+e.split('\n').slice(0,200).join('\n'))});
