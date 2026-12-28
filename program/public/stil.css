@@ -530,3 +530,5 @@ body:is([data-g=ana],[data-g=liste],[data-g=eksik],[data-g=tamir],[data-g=notlar
 .tkduz{border-top:2px solid var(--line);margin-top:12px;padding-top:6px}.tkduz select{flex:1 1 150px;width:auto}.tgrow .tkad{flex:1}
 #tamgdd>.hint{margin:0 0 6px}
 .tgkutu .gk small i{display:block;font-style:normal;font-weight:600;color:var(--ink);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tktop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--kart)}.tktop span b{font-size:14.5px}.tktop small{display:block;color:var(--mut);font-size:12px}.tktopf{font-size:19px;white-space:nowrap}
+.tktopf{color:#2c9c5a}
