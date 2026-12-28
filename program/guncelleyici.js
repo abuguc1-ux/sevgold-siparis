@@ -5,7 +5,7 @@
 // Başlatıcı dosyalar (ortak.SABIT) buradan hiç değişmez; onlar yalnızca kurulum programıyla gelir.
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto'), o = require('./ortak.js');
 
-const SURUM = '20.9';                                 // bu kurulumun sürümü (her yayında artar)
+const SURUM = '20.10';                                 // bu kurulumun sürümü (her yayında artar)
 const DEPO = process.env.SP_DEPO || 'abuguc1-ux/sevgold-siparis';
 const DAL  = process.env.SP_DAL  || 'main';
 const HAM  = process.env.SP_HAM  || `https://raw.githubusercontent.com/${DEPO}/${DAL}`;
@@ -76,7 +76,7 @@ async function kontrol() {
     for (const ad of adlar) {
       const beklenen = man.dosyalar[ad];
       try { if (sha(fs.readFileSync(path.join(PROG, ad))) === beklenen) continue; } catch {}   // zaten aynı
-      let b; try { b = await indir(HAM + '/program/' + ad); } catch (e) { yaz(`İndirilemedi: ${ad} (${kisa(e)})`); return durum.sonuc = 'ag'; }
+      let b; try { b = await indir(HAM + '/program/' + ad + '?s=' + beklenen.slice(0, 16)); } /* adres içeriğe bağlı: ara bellekten eski dosya gelemez */ catch (e) { yaz(`İndirilemedi: ${ad} (${kisa(e)})`); return durum.sonuc = 'ag'; }
       if (sha(b) !== beklenen) { yaz('Doğrulama BAŞARISIZ: ' + ad); return durum.sonuc = 'dogrulama'; }
       yeni.push([ad, b]);
     }
