@@ -292,7 +292,7 @@ const guncelle=(c,tarihli)=>{const s=satir(c.id);surumBak(s,c.b.surum,c.ben);con
 const yetkiYazi=y=>Object.keys(YETKI).filter(k=>y[k]).map(k=>YETKI[k].replace(/ \(.*/,'')).join(', ')||'yetkisi yok';
 function grupOku(c,id){const ad=yaz(c.b.ad,40).trim().replace(/\s+/g,' ');if(!ad)throw new Hata(400,'Grup adı boş olamaz.');if(duz(ad)==='yonetici'||duz(ad)==='yoneticiler'||q('SELECT id,ad FROM grup').all().some(g=>g.id!==id&&duz(g.ad)===duz(ad)))throw new Hata(400,`"${ad}" adı zaten kullanılıyor, başka bir ad yaz.`);const yetki=Object.fromEntries(Object.keys(YETKI).map(k=>[k,c.b.yetki?.[k]===true]));if(yetki.toplu)yetki.durum=true;return{ad,yetki}}
 const API={
-'GET surum':async c=>({surum:GUNC.SURUM}),
+'GET surum':async c=>GUNC.bilgi?GUNC.bilgi():{surum:GUNC.SURUM},
 // ---- kişiye özel yapılacaklar listesi (Notlarım). Yalnızca sahibi görür; kayıtlara ve başka kullanıcıya hiç yansımaz.
 '+GET revize':async c=>{if(!c.ben.revize)throw new Hata(403,'Atölye Revizeleri yetkin yok.');
   if(!q('SELECT 1 FROM revize_grup LIMIT 1').get()){const e=q('INSERT INTO revize_grup(ad,sira,sabit) VALUES(?,?,1)');e.run('Yapılmadı',0);e.run('Yapıldı',1)}
