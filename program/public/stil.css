@@ -502,3 +502,31 @@ body[data-tema=koyu] .sfno{color:#e6a9b6}
 /* v21.7 Tamir çoklu fotoğraf */
 .tdfstrip{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 2px}.tdfk{width:58px;height:58px;object-fit:cover;border-radius:10px;border:2px solid transparent;cursor:zoom-in}.tdfk.ana{border-color:var(--w)}.tdfekle{min-height:40px;border-radius:999px;padding:6px 14px;font-size:13px;background:var(--kart2);border:1px solid var(--line);color:inherit;cursor:pointer}
 .buynav{position:fixed;top:50%;transform:translateY(-50%);z-index:201;width:46px;height:46px;border-radius:999px;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}#buyonce{left:10px}#buysonra{right:10px}#buysay{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:201;color:#fff;background:rgba(0,0,0,.5);border-radius:999px;padding:4px 12px;font-size:13px}
+
+/* ===== v20.11: alt bar kalktı, Ayarlar sağ üstte, listeden geri = ana ekran ===== */
+#tabbar{display:none!important}
+body[data-g=liste] main,body[data-g=eksik] #eksp,body[data-g=tamir] #tamp,body[data-g=notlar] #notp{padding-bottom:92px}
+body[data-g=ana] #ana,body[data-g=ayarlar] #ayarlar{padding-bottom:28px}
+#fab{bottom:calc(20px + env(safe-area-inset-bottom))}
+body[data-g=liste] #geri{display:block}
+header>#ayarb{display:none;width:40px;height:40px;min-height:40px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;flex:none;align-items:center;justify-content:center}
+header>#ayarb svg{width:22px;height:22px}header>#ayarb:hover{background:rgba(255,255,255,.28)}
+body:is([data-g=ana],[data-g=liste],[data-g=eksik],[data-g=tamir],[data-g=notlar]) header>#ayarb{display:flex}
+#daha{text-align:center;padding:14px 0}
+/* sipariş ekranı: mağaza açıklaması ayrı bölüm, düzen penceresi */
+#okumsg{margin-top:14px;overflow-wrap:anywhere;white-space:pre-wrap}#okumsg small{display:block;color:var(--mut)}#okumsg b{font-size:17px;font-weight:600}
+.salt #kilitli{margin-top:8px}
+#duzd{width:560px;max-width:calc(100vw - 20px);max-height:92vh;overflow:auto}
+.duzsat{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:10px 0}.duzsat:first-child{border-top:0}
+.duzno{flex:none;width:26px;height:26px;border-radius:50%;background:var(--w);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.duzad{flex:1;display:grid;gap:6px}.duzad b{font-size:14.5px}.duzad input{font-size:15px}
+.duzsat button{flex:none;width:44px;min-height:44px;padding:0;border-radius:12px;font-size:15px}.duzsat button:disabled{opacity:.3}
+/* revizeler: bildirim anahtarı */
+#notbilsat{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--kart);border:1px solid var(--line);border-radius:14px;box-shadow:var(--golge);padding:10px 14px;margin:0 0 12px;font-size:14.5px}
+#notbil{flex:none;min-width:88px;min-height:40px;border-radius:999px;font-weight:700}#notbil.on{background:#2c9c5a;border-color:#2c9c5a;color:#fff}
+/* tamir: atölye gram kutucukları */
+.tkutu{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.tkutu .tkad{font-size:13.5px;font-weight:700}.tkad small{font-weight:400;color:var(--mut);font-size:11.5px;margin-left:4px}
+.tgkutu.kucuk{margin:6px 0 0}.tgkutu.kucuk .gk{padding:7px 6px}.tgkutu.kucuk .gk b{font-size:15px}
+.tkduz{border-top:2px solid var(--line);margin-top:12px;padding-top:6px}.tkduz select{flex:1 1 150px;width:auto}.tgrow .tkad{flex:1}
+#tamgdd>.hint{margin:0 0 6px}
+.tgkutu .gk small i{display:block;font-style:normal;font-weight:600;color:var(--ink);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
