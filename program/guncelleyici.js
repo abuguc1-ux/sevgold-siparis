@@ -4,7 +4,7 @@
 // Yeni sürüm açılmazsa servis.js yedekten geri döndürür (rollback). Sürüm numarası aşağıda.
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto'), o = require('./ortak.js');
 
-const SURUM = '20.7';                                 // bu kurulumun sürümü (her yayında artar)
+const SURUM = '20.8';                                 // bu kurulumun sürümü (her yayında artar)
 const DEPO = process.env.SP_DEPO || 'abuguc1-ux/sevgold-siparis';
 const DAL  = process.env.SP_DAL  || 'main';
 const HAM  = process.env.SP_HAM  || `https://raw.githubusercontent.com/${DEPO}/${DAL}`;

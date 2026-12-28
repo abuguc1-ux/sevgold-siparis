@@ -4,6 +4,7 @@
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),zlib=require('node:zlib');
 const {promisify}=require('node:util'),{Readable}=require('node:stream'),{pipeline}=require('node:stream/promises');
 const {DatabaseSync}=require('node:sqlite'),K=require('./kayit.js'),BD=require('./bildirim.js'),{execFile}=require('node:child_process');
+let GUNC={SURUM:'',basla(){}};try{GUNC=require('./guncelleyici.js')}catch{}
 const PORT=+process.env.PORT||3000,VERI=path.resolve(process.env.VERI||path.join(__dirname,'veri')),PROXY=process.env.PROXY==='1';
 const FARK=+process.env.SAAT_FARKI_MS||0; // yalnızca yıl geçişini denemek için
 const simdi=()=>new Date(Date.now()+FARK);
@@ -291,6 +292,7 @@ const guncelle=(c,tarihli)=>{const s=satir(c.id);surumBak(s,c.b.surum,c.ben);con
 const yetkiYazi=y=>Object.keys(YETKI).filter(k=>y[k]).map(k=>YETKI[k].replace(/ \(.*/,'')).join(', ')||'yetkisi yok';
 function grupOku(c,id){const ad=yaz(c.b.ad,40).trim().replace(/\s+/g,' ');if(!ad)throw new Hata(400,'Grup adı boş olamaz.');if(duz(ad)==='yonetici'||duz(ad)==='yoneticiler'||q('SELECT id,ad FROM grup').all().some(g=>g.id!==id&&duz(g.ad)===duz(ad)))throw new Hata(400,`"${ad}" adı zaten kullanılıyor, başka bir ad yaz.`);const yetki=Object.fromEntries(Object.keys(YETKI).map(k=>[k,c.b.yetki?.[k]===true]));if(yetki.toplu)yetki.durum=true;return{ad,yetki}}
 const API={
+'GET surum':async c=>({surum:GUNC.SURUM}),
 // ---- kişiye özel yapılacaklar listesi (Notlarım). Yalnızca sahibi görür; kayıtlara ve başka kullanıcıya hiç yansımaz.
 '+GET revize':async c=>{if(!c.ben.revize)throw new Hata(403,'Atölye Revizeleri yetkin yok.');
   if(!q('SELECT 1 FROM revize_grup LIMIT 1').get()){const e=q('INSERT INTO revize_grup(ad,sira,sabit) VALUES(?,?,1)');e.run('Yapılmadı',0);e.run('Yapıldı',1)}
@@ -531,6 +533,6 @@ const srv=http.createServer(async(req,res)=>{
 });
 srv.on('error',e=>{console.error(e.code==='EADDRINUSE'?'Program zaten açık (kapı '+PORT+' kullanılıyor).':e.message);process.exit(2)});
 srv.listen(PORT,process.env.DINLE||undefined,()=>{console.log(`Sipariş takip çalışıyor: http://localhost:${PORT}`);if(KOD){fs.writeFileSync(path.join(VERI,'kurulum-kodu.txt'),KOD+'\n',{mode:0o600});console.log(`İLK KURULUM KODU: ${KOD}`)}
- if(process.env.BAGLI==='1')try{require('./guncelleyici.js').basla()}catch(e){console.error('Güncelleyici başlatılamadı:',e.message)}});
+ if(process.env.BAGLI==='1')try{GUNC.basla()}catch(e){console.error('Güncelleyici başlatılamadı:',e.message)}});
 if(process.env.BAGLI==='1')process.stdin.on('error',()=>{}).on('close',()=>process.exit(0)).resume(); // ana süreç kapanınca kapan
 for(const s of ['SIGTERM','SIGINT'])process.on(s,()=>{srv.close(()=>{db.close();process.exit(0)});srv.closeIdleConnections();setTimeout(()=>process.exit(0),4e3).unref()});
