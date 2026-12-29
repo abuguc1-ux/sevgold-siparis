@@ -611,3 +611,6 @@ html{overscroll-behavior-y:contain}
 body[data-tema=koyu] #cek{background:var(--kart2);color:var(--ink)}
 body[data-tema=koyu] #cek.hazir{color:#fff}
 @media print{#cek{display:none!important}}
+/* v20.16 ana ekran simgeleri: Phosphor Icons (MIT), renkli zeminde çift tonlu */
+.bkart .yuv{width:56px;height:56px;border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.3),rgba(255,255,255,0) 50%,rgba(0,0,0,.2)),var(--kr);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 12px -5px var(--kr)}
+.bkart .yuv svg{width:32px;height:32px}
