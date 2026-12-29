@@ -93,7 +93,7 @@
 <section id="sfp" class="pan"><div class="anabas"><b>Sipariş fotoğrafları</b></div><p class="hint">Yeni/Çizim/3D printer gibi seçili durumlardaki siparişler; fotoğrafı varsa fotoğraf, yazı ve ayar, yoksa sadece yazı.</p><div id="sfdsec" hidden></div><p class="hata" id="sfh" role="alert"></p><div id="sfl"></div></section>
 <section id="tamp" class="pan"><p class="hata" id="tamh" role="alert"></p>
 <div id="tamsuz"><input id="tamara" type="search" placeholder="Müşteri, no veya iş ara" aria-label="Tamir ara"><select id="tamgf" aria-label="Duruma göre süz"></select><select id="tamayf" aria-label="Ayara göre süz"></select>
-<div class="tamub"><button id="tamtarb">Tarih</button><button id="tamsecb">Toplu seç</button><button id="tamrapb">Raporlar</button><button id="tamduzb" hidden>Durumları düzenle</button><button id="tamgecb" hidden>Geçmiş</button></div></div>
+<div class="tamub"><button id="tamtarb">Tarih</button><button id="tamsecb">Toplu seç</button><button id="tamrapb">Raporlar</button><button id="tamsilb" hidden>Silinenler</button><button id="tamduzb" hidden>Durumları düzenle</button><button id="tamgecb" hidden>Geçmiş</button></div></div>
 <div id="tamtarsuz" hidden><div class="tarse"><label>Başlangıç<input type="date" id="tamb"></label><label>Bitiş<input type="date" id="tams"></label><button id="tamtemiz">Temizle</button></div></div>
 <div id="tamgdd" hidden></div><div id="taml"></div>
 <div id="tamtb" hidden><span id="tamsay"></span><span class="tamtbg"><button class="p" id="tamrapolustur">Gram farkı formu oluştur</button><button id="tamsecvaz">Vazgeç</button></span></div>
@@ -103,6 +103,7 @@
 <div id="tamy_fotoalan"><p class="hint">Fotoğraf <i class="zor">(zorunlu)</i></p><div id="tamy_onizle"></div><div class="tools"><button type="button" id="tamy_fotob">Fotoğraf seç</button></div><input type="file" id="tamy_ff" accept="image/*" hidden></div>
 <p class="hint">Yeni tamir ilk durumda başlar.</p><div class="tools"><button class="p" id="tamy_kay">Kaydet</button><button type="button" id="tamy_vaz">Vazgeç</button></div></form></dialog>
 <dialog id="tamdd"></dialog><dialog id="tamrd"></dialog>
+<dialog id="tamsd"><h2>Silinen tamirler</h2><p class="hint">Silinen tamir kaybolmaz; burada durur. "Geri al" deyince silinmeden önceki durumu, notları ve fotoğraflarıyla listeye döner. Bu bölümü yalnızca yöneticiler görür.</p><p class="hata" id="tamsh" role="alert"></p><div id="tamsl"></div><div class="tools"><button id="tamskapa">Kapat</button></div></dialog>
 <dialog id="tamrld"><form method="dialog"><h2>Raporlar</h2><p class="hint">Daha önce oluşturulan gram farkı raporları.</p><div id="tamrll"></div><div class="tools"><button>Kapat</button></div></form></dialog>
 <dialog id="tamgecd2"><form method="dialog"><h2>Tamirler geçmişi</h2><div id="tamgl2"></div><div class="tools"><button>Kapat</button></div></form></dialog>
 <input type="file" id="tamdfoto" accept="image/*" hidden>
@@ -114,5 +115,5 @@
 <dialog id="duzd"><form method="dialog"><h2>Sipariş ekranı düzeni</h2><p class="hint">Sipariş açıldığında bölümlerin hangi sırayla görüneceğini ve başlıklarını buradan ayarla. Değişiklik herkes için geçerli olur. Sipariş numarası ve durumu her zaman en üstte kalır.</p><div id="duzl"></div><p class="hata" id="duzh" role="alert"></p><div class="tools"><button type="button" class="p" id="duzkay">Kaydet</button><button type="button" id="duzvar">Varsayılana dön</button><button type="button" id="duzvaz">Vazgeç</button></div></form></dialog>
 <dialog id="dlg"><form method="dialog"><p id="dy"></p><div class="tools" id="db"></div></form></dialog>
 <dialog id="sfd"><form method="dialog"><p id="sfdy"></p><input type="password" id="sfdi" autocomplete="off" aria-label="Sıfırlama şifresi"><div class="tools"><button value="e" class="p">Tamam</button><button value="">Vazgeç</button></div></form></dialog>
-<div id="tkag" aria-hidden="true"></div><div id="ykag" aria-hidden="true"></div>
+<div id="cek" hidden aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></div><div id="tkag" aria-hidden="true"></div><div id="ykag" aria-hidden="true"></div>
 <script type="module" src="uyg.js"></script></body></html>

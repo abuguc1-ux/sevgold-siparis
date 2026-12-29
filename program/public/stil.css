@@ -587,3 +587,27 @@ body[data-tema=koyu] .yzdur.iyi{color:#6fd39a}
 #buyzoom button,.buynav,body[data-tema=koyu] #buyzoom button,body[data-tema=koyu] .buynav{background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.4)}
 #buykapa,body[data-tema=koyu] #buykapa{background:rgba(255,255,255,.94);color:#1a1216;border:0;font-weight:600}
 #sheet img,#tamy_onizle img,#_gfo,#eksfonk,#notfonk,#tfi{cursor:zoom-in}
+/* v20.15 silinen tamirler */
+#tamsd{width:min(560px,calc(100vw - 20px));max-height:calc(100vh - 40px);overflow:auto}
+.tsil{display:flex;align-items:center;gap:11px;border-top:1px solid var(--line);padding:11px 0}
+.tsil:first-child{border-top:0}
+.tsil .tf{width:54px;height:54px;flex:none;border-radius:12px;object-fit:cover;background:var(--kart2);cursor:zoom-in}
+.tsil span.tf{cursor:default}
+.tsil .tsi{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tsil .tsi b{overflow-wrap:anywhere}
+.tsil .tsi small,.tsil .tsy{color:var(--mut);font-size:12.5px;overflow-wrap:anywhere}
+.tsil .tsi small:empty{display:none}
+.tsil .tno{font-size:12px;color:var(--mut);display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.tsil .tdur{font-size:11px;padding:1px 8px;border-radius:999px;color:#fff}
+.tsil>button{flex:none;white-space:nowrap}
+/* v20.15 aşağı çekince yenile */
+html{overscroll-behavior-y:contain}
+#cek{position:fixed;left:50%;margin-left:-21px;top:0;z-index:4;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--mut);box-shadow:0 3px 12px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;pointer-events:none}
+#cek[hidden]{display:none}
+#cek svg{display:block;width:22px;height:22px}
+#cek.hazir{color:var(--w)}
+#cek.don svg{animation:cekdon .8s linear infinite}
+@keyframes cekdon{to{transform:rotate(360deg)}}
+body[data-tema=koyu] #cek{background:var(--kart2);color:var(--ink)}
+body[data-tema=koyu] #cek.hazir{color:#fff}
+@media print{#cek{display:none!important}}
