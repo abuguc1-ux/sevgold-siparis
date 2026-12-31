@@ -576,6 +576,8 @@ body[data-tema=koyu] .yzdur.iyi{color:#6fd39a}
 .yzbar{margin-top:8px;flex-wrap:wrap}.yzbar select{flex:1 1 220px;min-width:0}.yzbar button{flex:0 0 auto;white-space:nowrap}
 /* v20.14 tamir: yalnızca kayıt + teslim yetkisi olanın teslim düğmesi */
 .tdurlar .tdteslim{flex:1 1 100%;min-height:48px;font-size:16px;font-weight:700}
+.tdgeri{margin:6px 0 2px;padding:9px 14px;border:1px solid var(--line);background:var(--kart2);color:var(--ink);border-radius:9px;font-weight:600}
+.tdgeri:active{transform:translateY(1px)}
 /* v20.14 fotoğraf büyüteci: iki parmakla yakınlaştırma, + / − düğmeleri */
 #buyut,#buyimg{touch-action:none}
 #buyimg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
