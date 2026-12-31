@@ -323,7 +323,8 @@ body[data-g=ana] #ana{padding-bottom:84px}
 .r.gk .ra .ta,.r.gk .ra small.tm{color:#c40d25}.r.gk .ra .ta{font-weight:700}
 .ra{padding:12px 14px}
 @media(hover:hover){.r:hover{background:var(--kart2)}.r.gk:hover{background:var(--kart2)}}
-.ra .ay i{border:0;background:#b8893b;color:#fff;border-radius:6px;padding:2px 8px;font-weight:700}
+.ra .ay i{border:1px solid var(--line);background:var(--kart2);color:var(--ink);border-radius:6px;padding:2px 8px;font-weight:700}
+.ra .ay i.rnk{border-color:transparent}
 .drm{border:0;padding:14px 4px 7px;background:none;display:flex;align-items:center;gap:8px}
 .drm .d{font-size:14px;border-radius:999px;padding:3px 12px}
 /* Eksikler / Revize kartları */

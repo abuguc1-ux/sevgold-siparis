@@ -5,7 +5,7 @@
 // Başlatıcı dosyalar (ortak.SABIT) buradan hiç değişmez; onlar yalnızca kurulum programıyla gelir.
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto'), o = require('./ortak.js');
 
-const SURUM = '20.19';                                 // bu kurulumun sürümü (her yayında artar)
+const SURUM = '20.20';                                 // bu kurulumun sürümü (her yayında artar)
 const DEPO = process.env.SP_DEPO || 'abuguc1-ux/sevgold-siparis';
 const DAL  = process.env.SP_DAL  || 'main';
 const HAM  = process.env.SP_HAM  || `https://raw.githubusercontent.com/${DEPO}/${DAL}`;
