@@ -403,6 +403,11 @@ body[data-g=ayarlar] #geri{display:block}
 #ayarlar{max-width:600px;margin:14px auto}
 #ayarlist{display:grid;gap:9px;margin-top:10px}
 .ayarsat{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:var(--kart);border:1px solid var(--line);border-radius:14px;box-shadow:var(--golge);padding:15px 16px;font-size:15.5px;min-height:56px}
+.ayarprofil{background:var(--kart);border:1px solid var(--line);border-radius:14px;box-shadow:var(--golge);padding:14px 16px}
+.ayarprofil .apad{font-weight:700;font-size:17px}
+.ayarprofil .apkadi{color:var(--mut);font-size:14px;margin-top:2px}
+.ayarprofil .apkadi b{color:var(--ink)}
+.ayarbas{color:var(--mut);font-size:13px;font-weight:600;margin:6px 2px 0}
 .ayarsat:hover{background:var(--kart2)}
 .ayarsat .ok{color:var(--mut);font-size:20px;line-height:1}
 .ayarsat.teh{color:var(--red)}
@@ -656,3 +661,22 @@ body[data-tema=koyu] #cek.hazir{color:#fff}
 .aysc button{min-height:0;width:28px;height:28px;padding:0;border-radius:50%;border:0;background:none;box-shadow:none;color:var(--mut);display:inline-flex;align-items:center;justify-content:center}
 .aysc button svg{width:14px;height:14px}
 .aysc button:hover{color:var(--red)}
+
+/* Eksikler/Revizeler — sade kart (metin + yapıldı dairesi), işlemler detayda */
+.nnot{display:flex;gap:11px;align-items:center;flex-wrap:nowrap;padding:11px 13px}
+.nnot .ndone{flex:0 0 auto;width:30px;height:30px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--line);background:transparent;color:transparent;display:flex;align-items:center;justify-content:center}
+.nnot .ndone svg{width:18px;height:18px;pointer-events:none}
+.nnot .ndone.ok{border-color:#2c7a4b;background:#2c7a4b;color:#fff}
+.nnot.bitti{opacity:.6}
+.nnot.bitti .nm{text-decoration:line-through;text-decoration-color:var(--mut)}
+.nnot .nana{flex:1 1 auto;min-width:0;text-align:left;background:transparent;border:0;box-shadow:none;padding:0;min-height:0;display:flex;flex-direction:column;gap:2px;cursor:pointer}
+.nnot .nana .nm{flex:none;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.nnot .nfk{flex:0 0 auto;width:46px;height:46px;border-radius:9px;object-fit:cover;border:1px solid var(--line);cursor:pointer}
+#notdd{width:min(520px,calc(100vw - 20px));padding:0}
+#notdd .nddgov{padding:6px 16px 2px}
+#notdd .nddf{width:100%;max-height:300px;object-fit:contain;border-radius:10px;background:var(--kart2);margin-bottom:8px;cursor:zoom-in}
+#notdd .nddm{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;font-weight:600;margin-bottom:4px}
+#notdd .tbaslik{padding:0 16px}
+#notdd select{margin:4px 16px 0;width:calc(100% - 32px)}
+#notdd .tools{padding:10px 16px 16px}
+#notdd .nddone{margin:10px 16px 0;width:calc(100% - 32px)}
